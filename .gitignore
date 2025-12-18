@@ -1,0 +1,13 @@
+.venv/
+venv/
+
+.env
+
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+
+chat_app.db
+chat_history.json
+uploads/

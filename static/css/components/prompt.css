@@ -1,0 +1,447 @@
+/* ============================================
+ * Prompt Management Styles
+ * ============================================ */
+
+/* Modal Sizes */
+.modal-lg {
+    max-width: 900px;
+    width: 95%;
+}
+
+.modal-md {
+    max-width: 600px;
+    width: 90%;
+}
+
+/* Prompt Manager Container */
+.prompt-manager-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    min-height: 400px;
+}
+
+@media (max-width: 768px) {
+    .prompt-manager-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+/* Prompt List Section */
+.prompt-list-section {
+    border-right: 1px solid var(--border-color);
+    padding-right: 20px;
+}
+
+@media (max-width: 768px) {
+    .prompt-list-section {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding-right: 0;
+        padding-bottom: 15px;
+    }
+}
+
+.prompt-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.prompt-list-header h4 {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.prompt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+    .prompt-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        max-height: none;
+        padding-bottom: 10px;
+    }
+}
+
+.prompt-item {
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--bg-secondary);
+    border: 2px solid transparent;
+}
+
+@media (max-width: 768px) {
+    .prompt-item {
+        min-width: 200px;
+        flex-shrink: 0;
+    }
+}
+
+.prompt-item:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--border-color);
+}
+
+.prompt-item.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.prompt-item.active .prompt-item-preview {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.prompt-item-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.prompt-item-name {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.prompt-item-preview {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.default-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    background: var(--secondary-color);
+    color: white;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.prompt-item.active .default-badge {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Prompt Editor Section */
+.prompt-editor-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.prompt-editor-header {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.prompt-editor-header input {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+.prompt-editor-header input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: var(--bg-primary);
+}
+
+.prompt-actions {
+    display: flex;
+    align-items: center;
+}
+
+.default-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.default-checkbox input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+#prompt-content-input {
+    flex: 1;
+    min-height: 250px;
+    padding: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: var(--font-mono);
+    line-height: 1.6;
+    resize: vertical;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+#prompt-content-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: var(--bg-primary);
+}
+
+.prompt-editor-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.char-count {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.editor-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary, .btn-danger {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: var(--border-color);
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-link:hover {
+    text-decoration: underline;
+}
+
+/* Prompt Selector Modal */
+.selector-description {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.prompt-selector-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 350px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.prompt-selector-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+    background: var(--bg-secondary);
+}
+
+.prompt-selector-item:hover {
+    border-color: var(--primary-color);
+    background: var(--bg-tertiary);
+}
+
+.prompt-selector-item.selected {
+    border-color: var(--primary-color);
+    background: rgba(88, 101, 242, 0.1);
+}
+
+.selector-item-radio {
+    color: var(--text-muted);
+    font-size: 20px;
+}
+
+.prompt-selector-item.selected .selector-item-radio {
+    color: var(--primary-color);
+}
+
+.selector-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.selector-item-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.selector-item-name {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.selector-item-preview {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.selector-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.selector-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Empty State */
+.empty-prompts {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+}
+
+.empty-prompts i {
+    font-size: 48px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.empty-prompts p {
+    margin-bottom: 15px;
+}
+
+/* Session Prompt Indicator */
+.session-prompt-badge {
+    font-size: 10px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.session-prompt-badge i {
+    font-size: 10px;
+}
+
+/* Header Prompt Button */
+.prompt-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--bg-secondary);
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid var(--border-color);
+}
+
+.prompt-indicator:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--primary-color);
+}
+
+.prompt-indicator i {
+    color: var(--primary-color);
+}
+
+/* Dark Theme Adjustments */
+body.dark-theme .prompt-item.active {
+    background: var(--primary-color);
+}
+
+body.dark-theme .prompt-selector-item.selected {
+    background: rgba(88, 101, 242, 0.2);
+}

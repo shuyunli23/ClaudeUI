@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Chat - Enhanced UI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <!-- Preload resources -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" as="style">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" as="script">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/marked/11.1.1/marked.min.js" as="script">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-comments"></i>
+                <span>Conversations</span>
+            </div>
+            <button class="new-chat-btn">
+                <i class="fas fa-plus"></i>
+                <span>New Chat</span>
+            </button>
+            <div class="chat-history">
+                <!-- Chat history items will be dynamically added here -->
+                <div class="session-list">
+                    <!-- Sessions will be loaded here -->
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="user-details">
+                        <div class="user-name" id="user-name">Loading...</div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="user-action-btn" title="Switch Account" id="switch-account-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                        <button class="user-action-btn" title="Delete Account" id="delete-account-btn">
+                            <i class="fas fa-user-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="chat-container">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <button class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-content">
+                    <h2>Claude Assistant</h2>
+                    <span class="status-indicator">
+                        <i class="fas fa-circle"></i>
+                        <span>Online</span>
+                    </span>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn" title="Clear Chat">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button class="action-btn" title="Export Chat">
+                        <i class="fas fa-download"></i>
+                    </button>
+                    <button class="action-btn" title="Settings" id="settings-btn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button class="action-btn theme-toggle" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="chat-box" class="chat-box">
+                <div class="welcome-message">
+                    <div class="welcome-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Welcome to Claude Chat</h3>
+                    <p>How can I assist you today?</p>
+                    <div class="suggestions">
+                        <button class="suggestion-chip">Explain quantum computing</button>
+                        <button class="suggestion-chip">Write Python code</button>
+                        <button class="suggestion-chip">Help with creative writing</button>
+                        <button class="suggestion-chip">Analyze data</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" style="display: none;">
+                <div class="typing-bubble">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span class="typing-text">Claude is typing...</span>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-container">
+                <div class="input-actions">
+                    <button class="input-action-btn" title="Attach File">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                </div>
+                <div class="chat-input">
+                    <textarea
+                        id="message"
+                        placeholder="Type your message here... (Ctrl + Enter to send)"
+                        rows="1"
+                        maxlength="100000"
+                    ></textarea>
+                    <div class="char-counter">
+                        <span id="char-count">0</span> / 100000
+                    </div>
+                </div>
+                <button id="send-btn" class="send-btn" title="Send message (Ctrl + Enter)">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label>Font Size</label>
+                    <input type="range" min="12" max="20" value="14" id="font-size-slider">
+                    <span id="font-size-value">14px</span>
+                </div>
+                <div class="setting-item">
+                    <label>Code Theme</label>
+                    <select id="code-theme">
+                        <option value="atom-one-dark">Atom One Dark</option>
+                        <option value="github">GitHub</option>
+                        <option value="monokai">Monokai</option>
+                        <option value="vs2015">VS 2015</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="auto-scroll">
+                        Auto-scroll to bottom
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="sound-notifications">
+                        Sound notifications
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Account Modal -->
+    <div id="delete-account-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Delete Account</h3>
+                <button class="modal-close" id="delete-modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="warning-message">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p><strong>Warning:</strong> This action cannot be undone. All your conversations and data will be permanently deleted.</p>
+                </div>
+                <div class="setting-item">
+                    <label for="delete-password">Enter your password to confirm:</label>
+                    <input type="password" id="delete-password" placeholder="Password" required>
+                </div>
+                <div class="modal-actions">
+                    <button id="confirm-delete-btn" class="danger-btn">Delete Account</button>
+                    <button id="cancel-delete-btn" class="cancel-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

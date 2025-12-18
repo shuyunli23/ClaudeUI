@@ -1,0 +1,19 @@
+/* ============================================
+ * main.css - Main CSS File (Updated)
+ * ============================================ */
+/* Import all modules */
+@import url('variables.css');
+@import url('themes/dark.css');
+@import url('base.css');
+@import url('animations.css');
+@import url('components/sidebar.css');
+@import url('components/session.css');
+@import url('components/user.css');
+@import url('components/chat.css');
+@import url('components/message.css');
+@import url('components/input.css');
+@import url('components/modal.css');
+@import url('components/image-upload.css');
+@import url('components/prompt.css');
+@import url('responsive.css');
+@import url('components/model-selector.css');

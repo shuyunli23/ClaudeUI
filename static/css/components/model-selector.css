@@ -1,0 +1,322 @@
+/* ============================================
+ * Model Selector Styles
+ * ============================================ */
+
+/* Model List Container */
+.model-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 5px;
+    margin-bottom: 20px;
+}
+
+/* Model Tier Groups */
+.model-tier-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.model-tier-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.tier-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tier-badge.tier-premium {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    color: #333;
+}
+
+.tier-badge.tier-standard {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.tier-badge.tier-economy {
+    background: var(--secondary-color);
+    color: white;
+}
+
+/* Model Card */
+.model-card {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.model-card:hover:not(.unavailable) {
+    border-color: var(--primary-color);
+    background: var(--bg-tertiary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.model-card.selected {
+    border-color: var(--primary-color);
+    background: rgba(102, 126, 234, 0.1);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.model-card.unavailable {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.model-card.unavailable:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Model Card Header */
+.model-card-header {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.model-card-icon {
+    font-size: 20px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+.model-card.selected .model-card-icon {
+    color: var(--primary-color);
+}
+
+.model-card-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.model-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* Model Badges */
+.model-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.model-badges span {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.badge-default {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.badge-feature {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+.badge-unavailable {
+    background: var(--danger-color);
+    color: white;
+}
+
+/* Model Description */
+.model-card-description {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Model Specs */
+.model-card-specs {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color);
+}
+
+.model-spec {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.model-spec i {
+    font-size: 10px;
+}
+
+/* Model Preference Section */
+.model-preference-section {
+    padding: 15px;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.preference-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.preference-checkbox input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* Empty State */
+.empty-models {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+
+.empty-models i {
+    font-size: 48px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+/* Model Indicator in Header */
+.model-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--bg-secondary);
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid var(--border-color);
+}
+
+.model-indicator:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--primary-color);
+}
+
+.model-indicator i {
+    color: var(--primary-color);
+}
+
+.model-indicator-name {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* Session Model Badge */
+.session-model-badge {
+    font-size: 10px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.session-model-badge i {
+    font-size: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .model-list {
+        max-height: 400px;
+    }
+
+    .model-card {
+        padding: 14px;
+    }
+
+    .model-card-header {
+        gap: 10px;
+    }
+
+    .model-name {
+        font-size: 15px;
+    }
+
+    .model-card-description {
+        font-size: 12px;
+    }
+
+    .model-card-specs {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+/* Dark Theme Adjustments */
+body.dark-theme .model-card.selected {
+    background: rgba(102, 126, 234, 0.15);
+}
+
+body.dark-theme .tier-badge.tier-premium {
+    color: #000;
+}
+
+/* Loading State */
+.model-list.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+.model-list.loading::after {
+    content: 'Loading models...';
+    color: var(--text-muted);
+}
+
+/* Animation */
+@keyframes modelCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.model-card {
+    animation: modelCardEnter 0.3s ease;
+}
+
+.model-tier-group {
+    animation: modelCardEnter 0.3s ease;
+}

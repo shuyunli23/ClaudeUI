@@ -1,0 +1,104 @@
+/* ============================================
+ * 6. static/css/components/session.css - 会话列表
+ * ============================================ */
+.session-list {
+    padding: 0;
+}
+
+.session-item {
+    padding: 12px 15px;
+    margin: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    border: 1px solid transparent;
+}
+
+.session-item:hover {
+    background: var(--bg-secondary);
+    border-color: var(--border-color);
+}
+
+.session-item.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.session-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.session-name {
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+}
+
+.session-date {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.session-item.active .session-date {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.session-actions {
+    display: flex;
+    gap: 5px;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.session-item:hover .session-actions,
+.session-item.active .session-actions {
+    opacity: 1;
+}
+
+.session-action-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.session-action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.session-item.active .session-action-btn {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.session-item.active .session-action-btn:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* 空状态 */
+.empty-sessions {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.empty-sessions i {
+    font-size: 24px;
+    margin-bottom: 10px;
+    display: block;
+}

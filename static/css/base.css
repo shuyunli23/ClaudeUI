@@ -1,0 +1,38 @@
+/* ============================================
+ * 3. static/css/base.css - 基础样式
+ * ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: var(--transition);
+}
+
+/* 滚动条样式 */
+.scrollable::-webkit-scrollbar,
+.chat-box::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scrollable::-webkit-scrollbar-track,
+.chat-box::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+.scrollable::-webkit-scrollbar-thumb,
+.chat-box::-webkit-scrollbar-thumb {
+    background: var(--text-muted);
+    border-radius: 4px;
+}
+
+.scrollable::-webkit-scrollbar-thumb:hover,
+.chat-box::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}

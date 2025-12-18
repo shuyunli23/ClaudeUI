@@ -1,0 +1,341 @@
+/* ============================================
+ * static/css/components/image-upload.css
+ * 图片上传功能样式
+ * ============================================ */
+
+/* 图片预览容器 */
+.image-preview-container {
+    padding: 10px 20px;
+    background: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    animation: slideUp 0.3s ease;
+}
+
+.image-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    border: 2px dashed var(--primary-color);
+    transition: var(--transition);
+}
+
+.image-preview:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--primary-hover);
+}
+
+.image-preview img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid var(--border-color);
+}
+
+.image-preview-info {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.image-name {
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.remove-image-btn {
+    background: var(--danger-color);
+    color: white;
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.remove-image-btn:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+.remove-image-btn:active {
+    transform: scale(0.95);
+}
+
+/* 拖拽效果 */
+.chat-box {
+    position: relative;
+}
+
+.chat-box.drag-over {
+    background: rgba(88, 101, 242, 0.05);
+}
+
+.chat-box.drag-over::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(88, 101, 242, 0.1);
+    border: 3px dashed var(--primary-color);
+    border-radius: 8px;
+    pointer-events: none;
+    z-index: 999;
+    animation: fadeIn 0.2s ease;
+}
+
+.chat-box.drag-over::after {
+    content: '📷 Drop image here to upload';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    color: var(--primary-color);
+    font-weight: 600;
+    pointer-events: none;
+    z-index: 1000;
+    background: var(--bg-primary);
+    padding: 20px 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.3s ease;
+}
+
+/* 上传按钮状态 */
+.input-action-btn.has-image {
+    color: var(--primary-color);
+    background: var(--bg-secondary);
+}
+
+.input-action-btn.has-image:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* 图片加载动画 */
+@keyframes imageLoad {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.image-preview img {
+    animation: imageLoad 0.3s ease;
+}
+
+/* 文件大小提示 */
+.image-preview::after {
+    content: attr(data-size);
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    font-size: 10px;
+    color: var(--text-muted);
+    background: var(--bg-primary);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+/* 深色主题适配 */
+body.dark-theme .image-preview {
+    background: var(--bg-tertiary);
+}
+
+body.dark-theme .image-preview:hover {
+    background: var(--bg-secondary);
+}
+
+body.dark-theme .chat-box.drag-over::after {
+    background: var(--bg-secondary);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .image-preview-container {
+        padding: 8px 15px;
+    }
+    
+    .image-preview {
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    .image-preview img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .image-name {
+        font-size: 13px;
+    }
+    
+    .remove-image-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+    }
+    
+    .chat-box.drag-over::after {
+        font-size: 18px;
+        padding: 15px 30px;
+    }
+}
+
+/* 动画优化 */
+@media (prefers-reduced-motion: reduce) {
+    .image-preview,
+    .image-preview img,
+    .remove-image-btn,
+    .chat-box.drag-over::before,
+    .chat-box.drag-over::after {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+    .image-preview {
+        border-width: 3px;
+    }
+    
+    .remove-image-btn {
+        border: 2px solid white;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .image-preview-container,
+    .remove-image-btn {
+        display: none;
+    }
+}
+
+/* 额外的视觉反馈 */
+.input-action-btn[title="Attach Image"] {
+    position: relative;
+}
+
+.input-action-btn[title="Attach Image"].has-image::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 8px;
+    height: 8px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+    }
+}
+
+/* 图片预览工具提示 */
+.image-preview-info {
+    position: relative;
+}
+
+.image-preview-info:hover .image-name::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 1000;
+    margin-bottom: 5px;
+    box-shadow: var(--shadow-md);
+}
+
+/* 加载状态 */
+.image-preview.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.image-preview.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--primary-color);
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* 错误状态 */
+.image-preview.error {
+    border-color: var(--danger-color);
+    background: rgba(237, 66, 69, 0.1);
+}
+
+.image-preview.error .image-name {
+    color: var(--danger-color);
+}
+
+/* 成功状态 */
+.image-preview.success {
+    border-color: var(--secondary-color);
+}
+
+.image-preview.success::before {
+    content: '✓';
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 20px;
+    height: 20px;
+    background: var(--secondary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}

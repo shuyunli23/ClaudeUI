@@ -1,0 +1,22 @@
+/* ============================================
+ * 2. static/css/themes/dark.css - 深色主题
+ * ============================================ */
+body.dark-theme {
+    --bg-primary: #1a1d23;
+    --bg-secondary: #23272a;
+    --bg-tertiary: #2c2f33;
+    --bg-hover: rgba(255, 255, 255, 0.05);
+    --text-primary: #ffffff;
+    --text-secondary: #b9bbbe;
+    --text-muted: #72767d;
+    --border-color: #4a4d52;
+    --bot-msg-bg: #2c2f33;
+    
+    /* 深色主题使用浅色代码块背景 */
+    --code-bg: #f8f8f7;
+    --code-header-bg: #f8f9fa;
+    --code-border: #dee2e6;
+    --code-text: #424a58;
+    --code-language: #5865F2;
+    --inline-code-bg: rgba(248, 249, 250, 0.9);
+}
