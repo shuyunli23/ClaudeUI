@@ -46,7 +46,7 @@ A modern AI chat web application built with **Python Flask** and **AWS Bedrock**
 ### 2. Clone the Repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/shuyunli23/ClaudeUI.git
 cd ChatUI
 ```
 
@@ -56,13 +56,13 @@ It is recommended to use a virtual environment:
 
 ```bash
 # Create virtual environment
-python -m venv venv
+python -m venv .venv
 
 # Activate virtual environment (Windows)
-venv\Scripts\activate
+.venv\Scripts\activate
 
 # Activate virtual environment (macOS/Linux)
-source venv/bin/activate
+source .venv/bin/activate
 
 # Install requirements
 pip install -r requirements.txt
